@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1830" />
+  <title>SkyCast — Live Weather Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body data-theme="default">
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>sky<span>cast</span></span>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button type="button" class="unit-btn active" data-unit="C" aria-pressed="true">°C</button>
+          <button type="button" class="unit-btn" data-unit="F" aria-pressed="false">°F</button>
+        </div>
+        <div class="live-badge">
+          <span class="live-dot"></span>
+          <span>LIVE</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">REAL-TIME METEOROLOGY</p>
+        <h1>Look outside.<br><span>Before you step out.</span></h1>
+        <p class="intro-copy">Hyper-local conditions, atmospheric metrics, and a five-day thermal outlook for any city or town worldwide.</p>
+      </section>
+
+      <section class="search-panel" aria-label="City weather search">
+        <form id="search-form" class="search-form">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <label class="sr-only" for="city-input">Enter city name</label>
+          <input id="city-input" type="search" placeholder="Search city or town… e.g. Bengaluru, London, Halgur" maxlength="60" autocomplete="off" />
+          <button type="button" id="geo-button" class="geo-btn" title="Use current location" aria-label="Use current location">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+          </button>
+          <button id="search-button" class="primary-btn" type="submit">Search <span aria-hidden="true">→</span></button>
+        </form>
+
+        <div class="search-meta">
+          <p id="status" class="status" role="status" aria-live="polite">Search for a city to view live telemetry.</p>
+          <div id="recent-searches" class="recent-chips" aria-label="Recent searches"></div>
+        </div>
+      </section>
+
+      <!-- Skeleton Loader -->
+      <section id="skeleton-loader" class="skeleton-wrapper" hidden aria-hidden="true">
+        <div class="skeleton-hero"></div>
+        <div class="skeleton-grid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </section>
+
+      <!-- Main Weather Dashboard -->
+      <section id="weather-content" class="weather-content" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" id="region-label">CURRENT CONDITIONS</p>
+            <h2 id="location-name">—</h2>
+            <p id="current-date" class="muted">—</p>
+          </div>
+          <span class="location-pill">
+            <span aria-hidden="true">⌖</span>
+            <span id="timezone-label">Local time</span>
+          </span>
+        </div>
+
+        <article class="current-card">
+          <div class="current-main">
+            <div class="weather-symbol" id="current-icon" aria-hidden="true">☀</div>
+            <div class="temp-block">
+              <div class="condition-row">
+                <p id="current-description" class="condition-label">Clear sky</p>
+                <span id="day-night-badge" class="cycle-badge">Daytime</span>
+              </div>
+              <div class="temperature-line">
+                <span id="current-temperature">--</span><span class="degree unit-symbol">°C</span>
+              </div>
+              <p class="feels-note">Feels like <strong id="feels-like">--°</strong> · Updated <span id="updated-time">--:--</span></p>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <span class="metric-label">High / Low</span>
+              <strong class="metric-value"><span id="today-high">--°</span> / <span id="today-low">--°</span></strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Humidity</span>
+              <strong class="metric-value" id="current-humidity">--%</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Wind Speed</span>
+              <strong class="metric-value" id="current-wind">-- km/h</strong>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-label">Max UV Index</span>
+              <strong class="metric-value" id="today-uv">--</strong>
+            </div>
+          </div>
+        </article>
+
+        <div class="forecast-heading">
+          <div>
+            <p class="eyebrow">EXTENDED OUTLOOK</p>
+            <h2>5-Day Forecast</h2>
+          </div>
+          <span class="forecast-caption">Thermal range & precipitation chance</span>
+        </div>
+
+        <div id="forecast-grid" class="forecast-grid"></div>
+      </section>
+
+      <!-- Initial Empty State -->
+      <section id="welcome-state" class="welcome-state">
+        <div class="welcome-orbit" aria-hidden="true"><span>☼</span></div>
+        <h2>Every day has a forecast.</h2>
+        <p>Enter any city, village, or use your GPS location to inspect live atmospheric conditions and a 5-day outlook.</p>
+        <div class="suggestions">
+          <span>Popular:</span>
+          <button type="button" class="city-chip" data-city="Bengaluru">Bengaluru</button>
+          <button type="button" class="city-chip" data-city="London">London</button>
+          <button type="button" class="city-chip" data-city="Tokyo">Tokyo</button>
+          <button type="button" class="city-chip" data-city="New York">New York</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>SkyCast Weather Dashboard · Built with Vanilla JS</span>
+      <span>Data: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · Geocoding: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a></span>
+    </footer>
+  </div>
+</body>
+</html>
