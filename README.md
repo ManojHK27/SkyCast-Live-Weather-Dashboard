@@ -1,63 +1,40 @@
-# SkyCast — Live Weather Dashboard
+# SkyCast Atmos·Geo — Hyper-Local Meteorological & Geospatial Intelligence
 
-A responsive weather dashboard built with **HTML, CSS and vanilla JavaScript**. It uses the free Open-Meteo Geocoding and Forecast APIs, so no API key or backend is required.
+A responsive, atmospheric Bento-grid weather and terrain intelligence web application built with **HTML5, CSS3, Vanilla JavaScript, and Leaflet.js**. Designed to resolve **every village, panchayat, hamlet, town, and megacity worldwide**, it lets you search with live keyboard-accessible autocomplete or click/drag a radar pin anywhere on an interactive Street & Satellite map—with zero API keys or backend required.
 
-## Features
-- Search for cities worldwide.
-- Current temperature, condition, today's high and low.
-- Five-day forecast with weather condition icons/labels.
-- `fetch()` with `async/await` and JSON parsing.
-- Loading, empty-input, invalid-input, city-not-found and network error states.
-- Search button is disabled while requests are running.
-- Dynamic forecast cards are created with DOM methods and `textContent`.
-- Last searched city is remembered using `localStorage`.
-- Responsive layout for mobile, tablet and desktop.
+## Key Features
+- **Interactive Global Village & Terrain Map (Leaflet.js)**:
+  - Toggle seamlessly between **Street / Village** (CartoDB Voyager / OpenStreetMap) and **Satellite** (Esri World Imagery) layers.
+  - Click anywhere on the map or drag the pulsing radar pin to reverse-geocode exact village, hamlet, or terrain coordinates and load live weather telemetry.
+- **Universal Multi-Source Geocoding & Autocomplete**:
+  - Combines **Photon (OpenStreetMap)**, **Open-Meteo Geocoding**, and **Nominatim** to locate small rural settlements as well as major cities.
+  - Includes real-time debounced suggestions with full keyboard navigation (`↑`, `↓`, `Enter`, `Esc`) and regional spelling normalization (e.g., `Halgur` / `Halaguru`).
+- **Adaptive Atmospheric Bento-Grid UI/UX**:
+  - Dynamic sky gradients and ambient lighting orbs that automatically adapt to live weather conditions and day/night cycles (`Clear Day`, `Night`, `Rain`, `Cloudy`).
+  - Displays current temperature, apparent ("feels like") temperature, high/low, humidity, live **Wind Vector Compass**, UV index, surface pressure (hPa), cloud cover, and elevation above sea level (ASL).
+- **Solar Horizon & Multi-Scale Outlooks**:
+  - Live **Solar Horizon Arc** tracking sunrise, sunset, daylight duration, and current sun position.
+  - Scrollable **24-Hour Thermal & Rain Trajectory** strip.
+  - **5-Day Extended Outlook** with relative daily thermal range bars and precipitation probabilities.
+- **Pinned Places, Recent History & Unit Persistence**:
+  - Pin favorite villages or cities (`★`) and revisit recent searches (`↺`) stored locally via `localStorage`.
+  - Instant `°C` / `°F` temperature unit conversion and browser GPS geolocation detection.
 
-## Project files
-- `index.html` — page structure and accessible form.
-- `style.css` — responsive dashboard design.
-- `script.js` — API requests, validation, error handling and rendering.
+## Project Structure
+- `index.html` — Complete self-contained application (semantic Bento-grid markup, embedded atmospheric CSS themes, Leaflet map setup, and multi-source geocoding/weather logic).
+- `README.md` — Project documentation, architecture overview, and deployment guide.
 
-## Run locally
-1. Download or clone this repository.
-2. Open the project folder in VS Code.
-3. Install the **Live Server** extension.
-4. Right-click `index.html` and choose **Open with Live Server**.
-5. Search for a city such as Bengaluru, London or Tokyo.
+## APIs & Map Tiles Used
+- **Weather & Elevation Telemetry**: [Open-Meteo Forecast API](https://open-meteo.com/en/docs)
+- **Primary Village/City Search & Autocomplete**: [Photon Geocoding API](https://photon.komoot.io/) & [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api)
+- **Reverse Geocoding & Fallback Search**: [OpenStreetMap Nominatim](https://nominatim.org/)
+- **Interactive Map Tiles**: [CartoDB Voyager](https://carto.com/) (Street/Village) & [Esri World Imagery](https://www.esri.com/) (Satellite) via [Leaflet.js](https://leafletjs.com/)
 
-You can also open `index.html` directly in a modern browser, but Live Server is recommended.
+## How to Run Locally
+1. Save `index.html` and `README.md` in your project folder.
+2. Open `index.html` directly in any modern web browser, or right-click `index.html` in VS Code and select **Open with Live Server**.
+3. No build step, Node.js server, or API keys are needed.
 
-## APIs used
-- Geocoding: `https://geocoding-api.open-meteo.com/v1/search`
-- Forecast: `https://api.open-meteo.com/v1/forecast`
-
-Open-Meteo API documentation: https://open-meteo.com/en/docs
-
-## Error handling
-The application checks `response.ok` before parsing JSON. Empty and invalid input is rejected before making a request. If the geocoding API returns no result, the user sees a “City not found” message. API failures and network errors are caught and displayed in the status area. The search button is disabled during loading to prevent repeated submissions.
-
-## Publish with GitHub Pages
-1. Push the project files to a GitHub repository.
-2. Open the repository on GitHub.
-3. Go to **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**.
-5. Select branch `main` and folder `/ (root)`, then click **Save**.
-6. Wait for the deployment to finish. Your site URL will appear in the Pages section.
-
-## Suggested manual tests
-- Search `Bengaluru` — current conditions and five forecast days should appear.
-- Search `London` — the location and forecast should update.
-- Submit an empty field — an input message should appear.
-- Search a made-up city — “City not found” should appear.
-- Turn off internet and search — a network message should appear.
-- Refresh the page — the last searched city should be restored.
-
-
-## Location search note
-The geocoding service uses indexed place names and prefix matching, so some small villages or alternate spellings may not be listed. The app includes a spelling fallback for `Halaguru` / `Halagur` and tries a Karnataka-qualified India search. For other small localities, try the official spelling or add the taluk/district/state. Weather is fetched for the returned geographic coordinates, not for every individual street or house.
-
-
-## Improved village and locality search
-Open-Meteo remains the primary geocoding service. If it does not contain a small village/locality, the app makes a one-time fallback search using OpenStreetMap Nominatim when the user submits the form (not on every keystroke). This helps with alternate spellings and smaller settlements. The footer includes OpenStreetMap attribution.
-
-The public Nominatim service has a strict usage policy: do not use it for autocomplete or high-volume requests, and keep requests to at most one per second. For a high-traffic production application, use a geocoding provider or a self-hosted service with an appropriate usage agreement.
+## Deploy with GitHub Pages / Vercel
+- **GitHub Pages**: Push `index.html` and `README.md` to a GitHub repository, open **Settings → Pages**, select the `main` branch and `/ (root)` folder, and click **Save**.
+- **Vercel**: Import the GitHub repository into Vercel and deploy with default static settings (`Output Directory: ./`).
