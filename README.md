@@ -38,3 +38,7 @@ A responsive, atmospheric Bento-grid weather and terrain intelligence web applic
 ## Deploy with GitHub Pages / Vercel
 - **GitHub Pages**: Push `index.html` and `README.md` to a GitHub repository, open **Settings → Pages**, select the `main` branch and `/ (root)` folder, and click **Save**.
 - **Vercel**: Import the GitHub repository into Vercel and deploy with default static settings (`Output Directory: ./`).
+
+
+## vercel link
+https://skycast-atmos-geo.vercel.app
